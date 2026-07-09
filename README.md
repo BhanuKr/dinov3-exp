@@ -259,6 +259,18 @@ python -m dinov3.eval.image_embeddings \
 
 The script prints one embedding per image and, when multiple images are provided, a pairwise cosine similarity matrix. If you already have access configured for the official DINOv3 downloads, you can omit `--weights` and let the script fetch the default `LVD-1689M` ConvNeXt Large checkpoint automatically.
 
+For large folders, save inference outputs to JSON (and keep console output minimal) with:
+
+```bash
+python -m dinov3.eval.image_embeddings \
+  --weights /path/to/dinov3_convnext_large_pretrain_lvd1689m-61fa432d.pth \
+  --quiet \
+  --json-output /path/to/embedding_report.json \
+  path/to/image_directory
+```
+
+The JSON report includes image paths, embedding norms, and the full pairwise cosine similarity matrix.
+
 ### Image transforms
 
 For models using the LVD-1689M weights (pretrained on web images), please use the following transform (standard ImageNet evaluation transform):
