@@ -257,7 +257,7 @@ python -m dinov3.eval.image_embeddings \
   path/to/image1.jpg path/to/image2.jpg path/to/image_directory
 ```
 
-The script prints one embedding per image and, when multiple images are provided, a pairwise cosine similarity matrix. If you already have access configured for the official DINOv3 downloads, you can omit `--weights` and let the script fetch the default `LVD1689M` ConvNeXt Large checkpoint automatically.
+The script prints one embedding per image and, when multiple images are provided, a pairwise cosine similarity matrix. If you already have access configured for the official DINOv3 downloads, you can omit `--weights` and let the script fetch the default `LVD-1689M` ConvNeXt Large checkpoint automatically.
 
 ### Image transforms
 

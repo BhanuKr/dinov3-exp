@@ -30,7 +30,7 @@ def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
     )
     parser.add_argument(
         "--weights",
-        default=Weights.LVD1689M.value,
+        default=Weights.LVD1689M.name,
         help=(
             "Weights enum name, local checkpoint path, or checkpoint URL. "
             "Defaults to the official LVD1689M ConvNeXt-Large weights."
@@ -78,9 +78,10 @@ def choose_device(device_arg: Optional[str]) -> torch.device:
 
 
 def parse_weights(weights_arg: str) -> Union[Weights, str]:
-    normalized = weights_arg.strip().upper()
-    if normalized in Weights.__members__:
-        return Weights[normalized]
+    if isinstance(weights_arg, str):
+        normalized = weights_arg.strip().upper()
+        if normalized in Weights.__members__:
+            return Weights[normalized]
     return weights_arg
 
 
