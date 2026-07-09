@@ -247,6 +247,18 @@ where `model` and `pretrained_model_name` above can be one of:
 - `facebook/dinov3-vitl16-pretrain-sat493m`
 - `facebook/dinov3-vit7b16-pretrain-sat493m`
 
+### Quick image embedding check with ConvNeXt Large
+
+If you want to run the DINOv3 ConvNeXt Large backbone on a few local images and inspect the resulting embeddings, you can use:
+
+```bash
+python -m dinov3.eval.image_embeddings \
+  --weights /path/to/dinov3_convnext_large_pretrain_lvd1689m-61fa432d.pth \
+  path/to/image1.jpg path/to/image2.jpg path/to/image_directory
+```
+
+The script prints one embedding per image and, when multiple images are provided, a pairwise cosine similarity matrix. If you already have access configured for the official DINOv3 downloads, you can omit `--weights` and let the script fetch the default `LVD1689M` ConvNeXt Large checkpoint automatically.
+
 ### Image transforms
 
 For models using the LVD-1689M weights (pretrained on web images), please use the following transform (standard ImageNet evaluation transform):
